@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://utbetalt.no/sitemap.xml
+Sitemap: https://sondrewiger.github.io/utbetalt/sitemap.xml

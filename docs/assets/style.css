@@ -173,7 +173,7 @@ details.more summary {
   list-style: none; padding: 6px 0;
 }
 details.more summary::-webkit-details-marker { display: none; }
-details.more summary::before { content: "▸ "; display: inline-block; transition: transform .15s; }
+details.more summary::before { content: "▸"; display: inline-block; margin-right: 7px; transition: transform .15s; }
 details.more[open] summary::before { transform: rotate(90deg); }
 
 /* ---------- content ---------- */
