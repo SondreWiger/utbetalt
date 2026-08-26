@@ -7,8 +7,22 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const SRC = join(__dirname, "src");
 const OUT = join(__dirname, "docs");
 
-/* Endre denne når domenet er på plass — brukes til canonical, OG og sitemap. */
-const SITE_URL = (process.env.SITE_URL || "https://utbetalt.no").replace(/\/$/, "");
+/* Canonical-, OG- og sitemap-URL.
+   Prioritet: eksplisitt SITE_URL > Vercels produksjonsdomene > standard.
+   Preview-bygg på Vercel peker bevisst på produksjonsdomenet, slik at
+   canonical alltid viser til versjonen som faktisk skal indekseres. */
+function resolveSiteUrl() {
+  const explicit = process.env.SITE_URL;
+  if (explicit) return explicit;
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) return "https://" + process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  if (process.env.VERCEL_URL) return "https://" + process.env.VERCEL_URL;
+  return "https://utbetalt.no";
+}
+const SITE_URL = resolveSiteUrl().replace(/\/$/, "");
+
+/* Preview-deployer skal aldri havne i søkeresultatene. */
+const IS_PREVIEW = process.env.VERCEL_ENV === "preview";
+
 const SITE_NAME = "Utbetalt";
 const ADSENSE_ID = process.env.ADSENSE_ID || "";   // f.eks. "ca-pub-1234567890123456"
 
@@ -103,7 +117,7 @@ function layout(page, pages) {
   <title>${esc(page.title)}</title>
   <meta name="description" content="${esc(page.description)}">
   <link rel="canonical" href="${canonical}">
-  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="robots" content="${IS_PREVIEW ? "noindex, nofollow" : "index, follow, max-snippet:-1, max-image-preview:large"}">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="nb_NO">
   <meta property="og:site_name" content="${SITE_NAME}">
@@ -168,7 +182,7 @@ function layout(page, pages) {
 }
 
 /* ---------------- build ---------------- */
-const files = (await readdir(join(SRC, "pages"))).filter((f) => f.endsWith(".js"));
+const files = (await readdir(join(SRC, "pages"))).filter((f) => f.endsWith(".mjs"));
 const pages = [];
 for (const f of files) {
   const mod = await import(join(SRC, "pages", f));
@@ -199,8 +213,11 @@ ${urls}
 </urlset>
 `);
 
-await writeFile(join(OUT, "robots.txt"),
-`User-agent: *
+await writeFile(join(OUT, "robots.txt"), IS_PREVIEW
+? `User-agent: *
+Disallow: /
+`
+: `User-agent: *
 Allow: /
 
 Sitemap: ${SITE_URL}/sitemap.xml

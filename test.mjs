@@ -1,3 +1,7 @@
+/* NB: package.json har bevisst ingen "type": "module".
+   src/assets/app.js er en nettleser-IIFE som eksponerer seg via module.exports,
+   og må derfor tolkes som CommonJS her. Sidemodulene er .mjs nettopp for at
+   ESM skal være eksplisitt uten at det påvirker denne filen. */
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const { SATSER, beregnSkatt, marginalSats, annuitet, serie } = require("./src/assets/app.js");
