@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Timelønn til årslønn – kalkulator for omregning</title>
+  <meta name="description" content="Regn om mellom timelønn, månedslønn og årslønn. Justér for stillingsprosent og arbeidstid, og se hva det blir etter skatt.">
+  <link rel="canonical" href="https://utbetalt.no/timelonn/">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="nb_NO">
+  <meta property="og:site_name" content="Utbetalt">
+  <meta property="og:title" content="Timelønn til årslønn – kalkulator for omregning">
+  <meta property="og:description" content="Regn om mellom timelønn, månedslønn og årslønn. Justér for stillingsprosent og arbeidstid, og se hva det blir etter skatt.">
+  <meta property="og:url" content="https://utbetalt.no/timelonn/">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#0d6b5a" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1715" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d6b5a'/%3E%3Ctext x='16' y='23' font-family='-apple-system,sans-serif' font-size='19' font-weight='700' fill='white' text-anchor='middle'%3Ekr%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="../assets/app.js"></script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Timelønn, månedslønn og årslønn","url":"https://utbetalt.no/timelonn/","applicationCategory":"FinanceApplication","operatingSystem":"All","inLanguage":"nb-NO","description":"Regn om mellom timelønn, månedslønn og årslønn. Justér for stillingsprosent og arbeidstid, og se hva det blir etter skatt.","offers":{"@type":"Offer","price":"0","priceCurrency":"NOK"},"publisher":{"@type":"Organization","name":"Utbetalt","url":"https://utbetalt.no/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Hvordan regner jeg timelønn om til årslønn?","acceptedAnswer":{"@type":"Answer","text":"Multipliser timelønnen med antall timer i året. Ved 37,5 timers uke er det 1 950 timer, altså timelønn × 1 950. Med 40 timers uke bruker du 2 080 timer."}},{"@type":"Question","name":"Hva er 1 950 timer?","acceptedAnswer":{"@type":"Answer","text":"Det er et normalt årsverk ved 37,5 timers arbeidsuke: 37,5 timer × 52 uker. Tallet inkluderer ferie og helligdager, siden månedslønnen utbetales også da."}},{"@type":"Question","name":"Hvor mye er 300 kroner i timen i månedslønn?","acceptedAnswer":{"@type":"Answer","text":"Ved full stilling og 37,5 timers uke tilsvarer 300 kroner i timen 48 750 kroner i måneden, eller 585 000 kroner i året."}},{"@type":"Question","name":"Får timelønnede feriepenger?","acceptedAnswer":{"@type":"Answer","text":"Ja. Alle arbeidstakere tjener opp feriepenger, uansett om de er time- eller månedslønnet. For timelønnede kommer feriepengene som et prosenttillegg av det som er utbetalt i opptjeningsåret."}},{"@type":"Question","name":"Skattlegges overtid hardere enn vanlig lønn?","acceptedAnswer":{"@type":"Answer","text":"Nei. Overtid er vanlig lønnsinntekt. Men fordi overtidsbetalingen legges på toppen av inntekten din, treffes den av marginalskatten — den høyeste satsen du har — og det oppleves som en hardere beskatning."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Forsiden","item":"https://utbetalt.no/"},{"@type":"ListItem","position":2,"name":"Timelønn","item":"https://utbetalt.no/timelonn/"}]}]</script>
+</head>
+<body>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="../">Utbetalt<span>.</span></a>
+      <nav class="nav">
+        <a href="../">Lønn etter skatt</a>
+        <a href="../feriepenger/">Feriepenger</a>
+        <a href="../timelonn/" aria-current="page">Timelønn</a>
+        <a href="../boliglan/">Boliglån</a>
+        <a href="../laneevne/">Hvor mye kan du låne</a>
+        <a href="../mva/">MVA</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="hero">
+        <h1>Timelønn, månedslønn og årslønn</h1>
+        <p class="lede">Regn begge veier mellom time, måned og år — og se hva lønnen blir etter skatt.</p>
+      </div>
+
+      <div class="calc" data-calc="timelonn">
+        <div class="field">
+          <span class="lbl">Jeg vet lønnen min per</span>
+          <div class="seg" id="fra">
+            <button type="button" data-value="time" aria-pressed="true">Time</button>
+            <button type="button" data-value="mnd" aria-pressed="false">Måned</button>
+            <button type="button" data-value="aar" aria-pressed="false">År</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="belop">Beløp</label>
+          <div class="input-shell">
+            <input type="text" id="belop" class="has-suffix" inputmode="numeric"
+                   value="300" autocomplete="off" aria-label="Beløp">
+            <span class="suffix">kr</span>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="timer">Timer per uke</label>
+            <div class="input-shell">
+              <input type="number" id="timer" value="37.5" step="0.5" min="1" max="80" autocomplete="off">
+            </div>
+          </div>
+          <div class="field">
+            <label for="stilling">Stillingsprosent</label>
+            <div class="input-shell">
+              <input type="number" id="stilling" class="has-suffix" value="100" step="5" min="1" max="100" autocomplete="off">
+              <span class="suffix">%</span>
+            </div>
+          </div>
+        </div>
+        <div class="result" id="resultat"></div>
+      </div>
+
+      <div class="ad-slot" data-slot="top"></div>
+
+      <div class="content">
+        
+      <h2>Hvor mange timer er et årsverk?</h2>
+      <p>Svaret avhenger av hvilken arbeidstid du har, og det er her de fleste omregninger går galt.</p>
+      <table class="data">
+        <thead><tr><th>Arbeidstid</th><th>Timer i året</th><th>Typisk for</th></tr></thead>
+        <tbody>
+          <tr><td>37,5 t/uke</td><td>1 950</td><td>De fleste tariffavtaler</td></tr>
+          <tr><td>40 t/uke</td><td>2 080</td><td>Arbeidsmiljølovens grense</td></tr>
+          <tr><td>35,5 t/uke</td><td>1 846</td><td>Skiftarbeid</td></tr>
+          <tr><td>33,6 t/uke</td><td>1 747</td><td>Helkontinuerlig skift</td></tr>
+        </tbody>
+      </table>
+      <p>Merk at 1 950 timer er <strong>brutto</strong> — tallet inkluderer ferieuker og helligdager.
+      Regner du i stedet på faktisk arbeidede timer, lander et årsverk nærmere 1 700 timer.
+      For å gjøre om mellom time- og årslønn er det bruttotallet som skal brukes, siden månedslønnen
+      din utbetales også i ferien.</p>
+
+      <h2>Timelønn og månedslønn er ikke likestilte</h2>
+      <p>To personer med samme «lønn» på papiret kan ha svært ulik reell inntekt, avhengig av
+      om de er time- eller månedslønnet.</p>
+      <ul>
+        <li><strong>Månedslønnet:</strong> du får samme beløp hver måned uavhengig av hvor mange
+        virkedager måneden har, og du får lønn i ferien.</li>
+        <li><strong>Timelønnet:</strong> du får betalt for timene du faktisk jobber. Feriepengene
+        kommer i tillegg som en prosentsats, og i ferien har du ingen inntekt utover dem.</li>
+      </ul>
+      <p>Sammenligner du et timelønnet og et månedslønnet tilbud, bør du derfor legge feriepengesatsen
+      på toppen av timelønnen for å få et rettferdig bilde — og huske at timelønnet arbeid sjelden
+      gir samme forutsigbarhet.</p>
+
+      <h2>Vanlige omregninger</h2>
+      <table class="data">
+        <thead><tr><th>Timelønn</th><th>Månedslønn</th><th>Årslønn</th></tr></thead>
+        <tbody>
+          <tr><td>200 kr</td><td>32 500 kr</td><td>390 000 kr</td></tr>
+          <tr><td>250 kr</td><td>40 625 kr</td><td>487 500 kr</td></tr>
+          <tr><td>300 kr</td><td>48 750 kr</td><td>585 000 kr</td></tr>
+          <tr><td>400 kr</td><td>65 000 kr</td><td>780 000 kr</td></tr>
+          <tr><td>500 kr</td><td>81 250 kr</td><td>975 000 kr</td></tr>
+        </tbody>
+      </table>
+      <p>Tabellen forutsetter 37,5 timer i uken og full stilling — altså 1 950 timer i året.</p>
+
+      <h2>Overtid</h2>
+      <p>Arbeidsmiljøloven krever minst <strong>40 % overtidstillegg</strong>. Mange tariffavtaler
+      gir mer — ofte 50 % på hverdager og 100 % på søndager og helligdager.</p>
+      <p>Overtidsbetaling er vanlig lønnsinntekt og skattlegges som alt annet. Det finnes ingen egen
+      «overtidsskatt». Grunnen til at overtid likevel <em>føles</em> hardt beskattet, er
+      marginalskatten: tillegget legges på toppen av lønnen din, og treffes derfor av den høyeste
+      satsen du har — typisk 33,6 % eller 43,3 %. Overtidsbetalingen inngår i feriepengegrunnlaget.</p>
+        
+      <h2 id="sporsmal">Ofte stilte spørsmål</h2>
+      <div class="faq">
+        <details>
+          <summary>Hvordan regner jeg timelønn om til årslønn?</summary>
+          <div class="ans"><p>Multipliser timelønnen med antall timer i året. Ved 37,5 timers uke er det 1 950 timer, altså timelønn × 1 950. Med 40 timers uke bruker du 2 080 timer.</p></div>
+        </details>
+        <details>
+          <summary>Hva er 1 950 timer?</summary>
+          <div class="ans"><p>Det er et normalt årsverk ved 37,5 timers arbeidsuke: 37,5 timer × 52 uker. Tallet inkluderer ferie og helligdager, siden månedslønnen utbetales også da.</p></div>
+        </details>
+        <details>
+          <summary>Hvor mye er 300 kroner i timen i månedslønn?</summary>
+          <div class="ans"><p>Ved full stilling og 37,5 timers uke tilsvarer 300 kroner i timen 48 750 kroner i måneden, eller 585 000 kroner i året.</p></div>
+        </details>
+        <details>
+          <summary>Får timelønnede feriepenger?</summary>
+          <div class="ans"><p>Ja. Alle arbeidstakere tjener opp feriepenger, uansett om de er time- eller månedslønnet. For timelønnede kommer feriepengene som et prosenttillegg av det som er utbetalt i opptjeningsåret.</p></div>
+        </details>
+        <details>
+          <summary>Skattlegges overtid hardere enn vanlig lønn?</summary>
+          <div class="ans"><p>Nei. Overtid er vanlig lønnsinntekt. Men fordi overtidsbetalingen legges på toppen av inntekten din, treffes den av marginalskatten — den høyeste satsen du har — og det oppleves som en hardere beskatning.</p></div>
+        </details>
+      </div>
+        
+        
+      <h2>Andre kalkulatorer</h2>
+      <div class="tools-grid">
+        <a class="tool-card" href="../">
+          <span class="t">Lønn etter skatt</span>
+          <span class="d">Se hva som står igjen av bruttolønnen når skatten er trukket.</span>
+        </a>
+        <a class="tool-card" href="../feriepenger/">
+          <span class="t">Feriepenger</span>
+          <span class="d">Regn ut feriepengene av fjorårets lønn — og hva du faktisk sitter igjen med.</span>
+        </a>
+        <a class="tool-card" href="../mva/">
+          <span class="t">MVA</span>
+          <span class="d">Legg til eller trekk fra merverdiavgift — 25 %, 15 % eller 12 %.</span>
+        </a>
+      </div>
+        <p class="updated">Oppdatert 2026-08-26 med satser for inntektsåret 2026.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-links">
+        <a href="../">Lønn etter skatt</a>
+        <a href="../feriepenger/">Feriepenger</a>
+        <a href="../timelonn/">Timelønn</a>
+        <a href="../boliglan/">Boliglån</a>
+        <a href="../laneevne/">Hvor mye kan du låne</a>
+        <a href="../mva/">MVA</a>
+        <a href="../personvern/">Personvern</a>
+      </div>
+      <p><strong>Utbetalt</strong> er en gratis samling norske økonomikalkulatorer.
+      Satsene følger Skatteetaten og Finansdepartementet for inntektsåret 2026.</p>
+      <p>Beregningene er forenklede og gir et estimat. De tar ikke hensyn til alle fradrag,
+      særregler eller din individuelle situasjon, og er ikke økonomisk rådgivning.
+      Sjekk alltid mot Skatteetaten eller banken din før du tar en beslutning.</p>
+    </div>
+  </footer>
+</body>
+</html>

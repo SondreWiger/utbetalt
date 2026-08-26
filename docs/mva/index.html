@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MVA-kalkulator – legg til eller trekk fra merverdiavgift</title>
+  <meta name="description" content="Legg til eller trekk fra mva med 25 %, 15 % eller 12 %. Se beløp med og uten avgift, og hvilken sats som gjelder for hva.">
+  <link rel="canonical" href="https://utbetalt.no/mva/">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="nb_NO">
+  <meta property="og:site_name" content="Utbetalt">
+  <meta property="og:title" content="MVA-kalkulator – legg til eller trekk fra merverdiavgift">
+  <meta property="og:description" content="Legg til eller trekk fra mva med 25 %, 15 % eller 12 %. Se beløp med og uten avgift, og hvilken sats som gjelder for hva.">
+  <meta property="og:url" content="https://utbetalt.no/mva/">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#0d6b5a" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1715" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d6b5a'/%3E%3Ctext x='16' y='23' font-family='-apple-system,sans-serif' font-size='19' font-weight='700' fill='white' text-anchor='middle'%3Ekr%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="../assets/app.js"></script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Regn ut merverdiavgift","url":"https://utbetalt.no/mva/","applicationCategory":"FinanceApplication","operatingSystem":"All","inLanguage":"nb-NO","description":"Legg til eller trekk fra mva med 25 %, 15 % eller 12 %. Se beløp med og uten avgift, og hvilken sats som gjelder for hva.","offers":{"@type":"Offer","price":"0","priceCurrency":"NOK"},"publisher":{"@type":"Organization","name":"Utbetalt","url":"https://utbetalt.no/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Hvordan trekker jeg fra mva fra en pris?","acceptedAnswer":{"@type":"Answer","text":"Del prisen på 1,25 ved 25 % mva. En pris på 1 250 kroner inkludert mva blir 1 000 kroner uten. Du skal ikke trekke fra 25 % av totalen — det gir feil svar."}},{"@type":"Question","name":"Hvor mye mva er det i en pris på 1 000 kroner?","acceptedAnswer":{"@type":"Answer","text":"Er de 1 000 kronene inkludert 25 % mva, utgjør avgiften 200 kroner og nettoprisen 800 kroner. Er beløpet eksklusive mva, kommer 250 kroner i avgift på toppen."}},{"@type":"Question","name":"Når må jeg registrere meg i mva-registeret?","acceptedAnswer":{"@type":"Answer","text":"Når avgiftspliktig omsetning overstiger 50 000 kroner i løpet av tolv måneder. Grensen er rullerende, ikke knyttet til kalenderåret."}},{"@type":"Question","name":"Hva er mva på mat?","acceptedAnswer":{"@type":"Answer","text":"15 % på næringsmidler. Alkohol følger den alminnelige satsen på 25 %. Servering på restaurant er også 25 %, selv om det er mat — takeaway er derimot 15 %."}},{"@type":"Question","name":"Hva er forskjellen på nullsats og unntak?","acceptedAnswer":{"@type":"Answer","text":"Nullsatsede varer er inne i mva-systemet med sats 0 %, og selgeren får fradrag for inngående mva. Unntatte tjenester er helt utenfor systemet, og selgeren får ikke fradrag."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Forsiden","item":"https://utbetalt.no/"},{"@type":"ListItem","position":2,"name":"MVA","item":"https://utbetalt.no/mva/"}]}]</script>
+</head>
+<body>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="../">Utbetalt<span>.</span></a>
+      <nav class="nav">
+        <a href="../">Lønn etter skatt</a>
+        <a href="../feriepenger/">Feriepenger</a>
+        <a href="../timelonn/">Timelønn</a>
+        <a href="../boliglan/">Boliglån</a>
+        <a href="../laneevne/">Hvor mye kan du låne</a>
+        <a href="../mva/" aria-current="page">MVA</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="hero">
+        <h1>Regn ut merverdiavgift</h1>
+        <p class="lede">Legg mva på et beløp, eller finn ut hvor mye avgift som ligger inne i en pris du allerede har.</p>
+      </div>
+
+      <div class="calc" data-calc="mva">
+        <div class="field">
+          <span class="lbl">Hva vil du gjøre?</span>
+          <div class="seg" id="retning">
+            <button type="button" data-value="legg-til" aria-pressed="true">Legg til mva</button>
+            <button type="button" data-value="trekk-fra" aria-pressed="false">Trekk fra mva</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="belop">Beløp</label>
+          <div class="input-shell">
+            <input type="text" id="belop" class="has-suffix" inputmode="numeric"
+                   value="10 000" autocomplete="off" aria-label="Beløp">
+            <span class="suffix">kr</span>
+          </div>
+        </div>
+        <div class="field">
+          <span class="lbl">Sats</span>
+          <div class="seg" id="mvasats">
+            <button type="button" data-value="0.25" aria-pressed="true">25 %</button>
+            <button type="button" data-value="0.15" aria-pressed="false">15 %</button>
+            <button type="button" data-value="0.12" aria-pressed="false">12 %</button>
+          </div>
+        </div>
+        <div class="result" id="resultat"></div>
+      </div>
+
+      <div class="ad-slot" data-slot="top"></div>
+
+      <div class="content">
+        
+      <h2>Satsene</h2>
+      <table class="data">
+        <thead><tr><th>Sats</th><th>Gjelder</th></tr></thead>
+        <tbody>
+          <tr><td>25 %</td><td>Alminnelig sats — de aller fleste varer og tjenester</td></tr>
+          <tr><td>15 %</td><td>Næringsmidler — mat og drikke, unntatt alkohol</td></tr>
+          <tr><td>12 %</td><td>Persontransport, overnatting, kino, museer, fornøyelsesparker, idrettsarrangementer</td></tr>
+          <tr><td>0 %</td><td>Eksport, aviser, bøker, elbiler innenfor beløpsgrensen</td></tr>
+        </tbody>
+      </table>
+      <p>Merk forskjellen mellom <strong>nullsats</strong> og <strong>unntak</strong>. Nullsatsede varer
+      er inne i mva-systemet med 0 % — selgeren får fradrag for inngående mva. Unntatte tjenester,
+      som helsetjenester, undervisning og finansielle tjenester, er utenfor systemet helt, og
+      selgeren får derfor ikke fradrag for mva på egne innkjøp.</p>
+
+      <h2>Å trekke fra mva er ikke å trekke fra 25 %</h2>
+      <p>Dette er den vanligste regnefeilen med merverdiavgift.</p>
+      <p>Har du en pris på 1 250 kroner inkludert 25 % mva, er beløpet uten mva
+      <strong>1 000 kroner</strong> — ikke 937,50. Avgiften legges på nettoprisen, så for å gå
+      motsatt vei må du dele på 1,25, ikke trekke fra 25 %.</p>
+      <div class="callout">
+        <p><strong>Snarveiene:</strong> mva-andelen av en pris inkludert 25 % er nøyaktig
+        <strong>20 %</strong> av totalen. Ved 15 % sats er andelen 13,04 %, og ved 12 % er den 10,71 %.</p>
+      </div>
+
+      <h2>Når må du registrere deg?</h2>
+      <p>Registrering i Merverdiavgiftsregisteret er påkrevd når avgiftspliktig omsetning passerer
+      <strong>50 000 kroner</strong> i løpet av en periode på tolv måneder. Grensen er 140 000 kroner
+      for veldedige og allmennyttige organisasjoner.</p>
+      <p>Grensen løper ikke etter kalenderåret, men rullerende. Du må registrere deg fra og med den
+      fakturaen som bringer deg over grensen — og den fakturaen skal ha mva på seg.</p>
+      <p>Etter registrering skal du legge mva på salgene dine, og du får til gjengjeld fradrag for
+      inngående mva på det du kjøper inn til virksomheten. For mange med høye innkjøp er registrering
+      lønnsom også før grensen er nådd, forutsatt at kundene dine selv er avgiftspliktige.</p>
+
+      <h2>Terminer og frister</h2>
+      <p>Mva-meldingen leveres normalt annenhver måned, med seks terminer i året. Virksomheter med
+      omsetning under en million kroner kan søke om årlig oppgave i stedet.</p>
+      <p>Fristen er som hovedregel én måned og ti dager etter terminens utløp. Betalingsfristen er
+      den samme som leveringsfristen — det holder altså ikke å levere i tide hvis pengene kommer senere.</p>
+        
+      <h2 id="sporsmal">Ofte stilte spørsmål</h2>
+      <div class="faq">
+        <details>
+          <summary>Hvordan trekker jeg fra mva fra en pris?</summary>
+          <div class="ans"><p>Del prisen på 1,25 ved 25 % mva. En pris på 1 250 kroner inkludert mva blir 1 000 kroner uten. Du skal ikke trekke fra 25 % av totalen — det gir feil svar.</p></div>
+        </details>
+        <details>
+          <summary>Hvor mye mva er det i en pris på 1 000 kroner?</summary>
+          <div class="ans"><p>Er de 1 000 kronene inkludert 25 % mva, utgjør avgiften 200 kroner og nettoprisen 800 kroner. Er beløpet eksklusive mva, kommer 250 kroner i avgift på toppen.</p></div>
+        </details>
+        <details>
+          <summary>Når må jeg registrere meg i mva-registeret?</summary>
+          <div class="ans"><p>Når avgiftspliktig omsetning overstiger 50 000 kroner i løpet av tolv måneder. Grensen er rullerende, ikke knyttet til kalenderåret.</p></div>
+        </details>
+        <details>
+          <summary>Hva er mva på mat?</summary>
+          <div class="ans"><p>15 % på næringsmidler. Alkohol følger den alminnelige satsen på 25 %. Servering på restaurant er også 25 %, selv om det er mat — takeaway er derimot 15 %.</p></div>
+        </details>
+        <details>
+          <summary>Hva er forskjellen på nullsats og unntak?</summary>
+          <div class="ans"><p>Nullsatsede varer er inne i mva-systemet med sats 0 %, og selgeren får fradrag for inngående mva. Unntatte tjenester er helt utenfor systemet, og selgeren får ikke fradrag.</p></div>
+        </details>
+      </div>
+        
+        
+      <h2>Andre kalkulatorer</h2>
+      <div class="tools-grid">
+        <a class="tool-card" href="../timelonn/">
+          <span class="t">Timelønn</span>
+          <span class="d">Gjør om mellom timelønn, månedslønn og årslønn — begge veier.</span>
+        </a>
+        <a class="tool-card" href="../">
+          <span class="t">Lønn etter skatt</span>
+          <span class="d">Se hva som står igjen av bruttolønnen når skatten er trukket.</span>
+        </a>
+        <a class="tool-card" href="../boliglan/">
+          <span class="t">Boliglån</span>
+          <span class="d">Terminbeløp, totale renter og verdien av rentefradraget.</span>
+        </a>
+      </div>
+        <p class="updated">Oppdatert 2026-08-26 med satser for inntektsåret 2026.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-links">
+        <a href="../">Lønn etter skatt</a>
+        <a href="../feriepenger/">Feriepenger</a>
+        <a href="../timelonn/">Timelønn</a>
+        <a href="../boliglan/">Boliglån</a>
+        <a href="../laneevne/">Hvor mye kan du låne</a>
+        <a href="../mva/">MVA</a>
+        <a href="../personvern/">Personvern</a>
+      </div>
+      <p><strong>Utbetalt</strong> er en gratis samling norske økonomikalkulatorer.
+      Satsene følger Skatteetaten og Finansdepartementet for inntektsåret 2026.</p>
+      <p>Beregningene er forenklede og gir et estimat. De tar ikke hensyn til alle fradrag,
+      særregler eller din individuelle situasjon, og er ikke økonomisk rådgivning.
+      Sjekk alltid mot Skatteetaten eller banken din før du tar en beslutning.</p>
+    </div>
+  </footer>
+</body>
+</html>

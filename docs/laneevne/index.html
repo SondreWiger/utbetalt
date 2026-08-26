@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hvor mye kan jeg låne? – lånekalkulator etter utlånsforskriften</title>
+  <meta name="description" content="Regn ut maks boliglån og kjøpesum etter utlånsforskriften: 5 ganger inntekt, 10 % egenkapital og bankens stresstest.">
+  <link rel="canonical" href="https://utbetalt.no/laneevne/">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="nb_NO">
+  <meta property="og:site_name" content="Utbetalt">
+  <meta property="og:title" content="Hvor mye kan jeg låne? – lånekalkulator etter utlånsforskriften">
+  <meta property="og:description" content="Regn ut maks boliglån og kjøpesum etter utlånsforskriften: 5 ganger inntekt, 10 % egenkapital og bankens stresstest.">
+  <meta property="og:url" content="https://utbetalt.no/laneevne/">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#0d6b5a" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1715" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d6b5a'/%3E%3Ctext x='16' y='23' font-family='-apple-system,sans-serif' font-size='19' font-weight='700' fill='white' text-anchor='middle'%3Ekr%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="../assets/app.js"></script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Hvor mye kan du låne?","url":"https://utbetalt.no/laneevne/","applicationCategory":"FinanceApplication","operatingSystem":"All","inLanguage":"nb-NO","description":"Regn ut maks boliglån og kjøpesum etter utlånsforskriften: 5 ganger inntekt, 10 % egenkapital og bankens stresstest.","offers":{"@type":"Offer","price":"0","priceCurrency":"NOK"},"publisher":{"@type":"Organization","name":"Utbetalt","url":"https://utbetalt.no/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Hvor mye kan jeg låne med 600 000 i inntekt?","acceptedAnswer":{"@type":"Answer","text":"Utgangspunktet er fem ganger inntekten, altså 3 000 000 kroner i samlet gjeld. Har du studielån eller annen gjeld, trekkes det fra. I tillegg må du ha minst 10 % egenkapital av kjøpesummen."}},{"@type":"Question","name":"Hvor mye egenkapital trenger jeg?","acceptedAnswer":{"@type":"Answer","text":"Minst 10 % av kjøpesummen. På en bolig til 4 millioner er det 400 000 kroner. Omkostninger som dokumentavgift kommer i tillegg og må også dekkes."}},{"@type":"Question","name":"Teller studielån mot lånerammen?","acceptedAnswer":{"@type":"Answer","text":"Ja. Alle typer gjeld teller med i gjeldsgraden, inkludert studielån, billån, forbrukslån og ubrukte kredittkortrammer."}},{"@type":"Question","name":"Kan jeg låne mer enn fem ganger inntekten?","acceptedAnswer":{"@type":"Answer","text":"Unntaksvis. Bankene har en fleksibilitetskvote som lar dem avvike fra kravene for en begrenset andel av utlånene. Det krever normalt at du er sterk på de andre kriteriene."}},{"@type":"Question","name":"Hva er realkausjon?","acceptedAnswer":{"@type":"Answer","text":"At noen — typisk foreldre — stiller sikkerhet i sin egen bolig for lånet ditt. Det dekker egenkapitalkravet uten at pengene må flyttes, men kausjonisten hefter for beløpet."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Forsiden","item":"https://utbetalt.no/"},{"@type":"ListItem","position":2,"name":"Hvor mye kan du låne","item":"https://utbetalt.no/laneevne/"}]}]</script>
+</head>
+<body>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="../">Utbetalt<span>.</span></a>
+      <nav class="nav">
+        <a href="../">Lønn etter skatt</a>
+        <a href="../feriepenger/">Feriepenger</a>
+        <a href="../timelonn/">Timelønn</a>
+        <a href="../boliglan/">Boliglån</a>
+        <a href="../laneevne/" aria-current="page">Hvor mye kan du låne</a>
+        <a href="../mva/">MVA</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="hero">
+        <h1>Hvor mye kan du låne?</h1>
+        <p class="lede">Bankene er bundet av utlånsforskriften. Legg inn inntekt, gjeld og egenkapital, så ser du hvor grensen din går — og hvilken av reglene som stopper deg.</p>
+      </div>
+
+      <div class="calc" data-calc="laneevne">
+        <div class="field">
+          <label for="inntekt">Samlet bruttoinntekt i husstanden <span class="hint">— per år, før skatt</span></label>
+          <div class="input-shell">
+            <input type="text" id="inntekt" class="has-suffix" inputmode="numeric"
+                   value="750 000" autocomplete="off" aria-label="Bruttoinntekt">
+            <span class="suffix">kr</span>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="annengjeld">Annen gjeld</label>
+            <div class="input-shell">
+              <input type="text" id="annengjeld" class="has-suffix" inputmode="numeric"
+                     value="300 000" autocomplete="off">
+              <span class="suffix">kr</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="egenkapital">Egenkapital</label>
+            <div class="input-shell">
+              <input type="text" id="egenkapital" class="has-suffix" inputmode="numeric"
+                     value="600 000" autocomplete="off">
+              <span class="suffix">kr</span>
+            </div>
+          </div>
+        </div>
+        <div class="result" id="resultat"></div>
+      </div>
+
+      <div class="ad-slot" data-slot="top"></div>
+
+      <div class="content">
+        
+      <h2>De tre grensene</h2>
+      <p>Utlånsforskriften setter tre krav som banken må forholde seg til. Det er alltid den
+      strengeste av dem som avgjør hvor mye du får låne.</p>
+
+      <h3>1. Gjeldsgrad — maks 5 ganger inntekt</h3>
+      <p>Samlet gjeld kan normalt ikke overstige fem ganger brutto årsinntekt. Og «samlet» betyr
+      samlet: studielån, billån, forbrukslån og kredittkortrammer teller med — også rammer du ikke bruker.</p>
+      <p>Med 750 000 kroner i inntekt er taket 3 750 000 kroner i total gjeld. Har du 300 000 i studielån,
+      står det igjen 3 450 000 til boliglån.</p>
+
+      <h3>2. Egenkapital — minst 10 %</h3>
+      <p>Du må stille minst 10 % av kjøpesummen selv. Kravet ble senket fra 15 % med virkning fra
+      1. januar 2025, og har senket terskelen merkbart for førstegangskjøpere.</p>
+      <p>Egenkapitalen kan være oppspart, gave fra familie, eller sikkerhet i foreldrenes bolig
+      — såkalt realkausjon. Husk at omkostninger kommer i tillegg: dokumentavgiften alene er 2,5 %
+      av kjøpesummen for selveierboliger.</p>
+
+      <h3>3. Betjeningsevne — du må tåle 3 prosentpoeng høyere rente</h3>
+      <p>Banken beregner om du har nok igjen å leve for dersom renten stiger tre prosentpoeng,
+      og minst opp til 7 %. Her brukes standardiserte satser for livsopphold, og et eventuelt
+      underskudd stopper lånet uansett hvor godt du ligger an på de to andre kravene.</p>
+
+      <div class="callout">
+        <p><strong>Fleksibilitetskvoten:</strong> bankene kan avvike fra kravene for en begrenset andel
+        av utlånene sine hvert kvartal. Får du nei ett sted, kan svaret bli et annet i en annen bank
+        — eller i et annet kvartal.</p>
+      </div>
+
+      <h2>Regn med omkostningene</h2>
+      <p>Kjøpesummen er ikke hele regningen. På en selveierbolig til fire millioner kommer det typisk i tillegg:</p>
+      <table class="data">
+        <thead><tr><th>Post</th><th>Beløp</th></tr></thead>
+        <tbody>
+          <tr><td>Dokumentavgift (2,5 % av kjøpesum)</td><td>100 000 kr</td></tr>
+          <tr><td>Tinglysing av skjøte</td><td>ca. 600 kr</td></tr>
+          <tr><td>Tinglysing av pantedokument</td><td>ca. 600 kr</td></tr>
+          <tr><td>Etableringsgebyr på lånet</td><td>ca. 5 000 kr</td></tr>
+        </tbody>
+      </table>
+      <p>Kjøper du borettslagsleilighet, slipper du dokumentavgiften — men du overtar til gjengjeld
+      en andel av borettslagets fellesgjeld, som teller med i gjeldsgraden din.</p>
+
+      <h2>Slik kan du øke lånerammen</h2>
+      <ul>
+        <li><strong>Kutt kredittrammer du ikke bruker.</strong> Et ubrukt kredittkort med 100 000 i ramme
+        spiser 100 000 av lånerammen din. Å si opp kortet er ofte den raskeste forbedringen som finnes.</li>
+        <li><strong>Nedbetal forbruksgjeld først.</strong> Den er dyr, og den teller fullt ut i gjeldsgraden.</li>
+        <li><strong>Kjøp sammen med noen.</strong> To inntekter gir to ganger fem i gjeldsgrad.</li>
+        <li><strong>Realkausjon.</strong> Foreldre som stiller sikkerhet i egen bolig kan dekke
+        egenkapitalkravet uten å måtte flytte penger.</li>
+        <li><strong>Be om finansieringsbevis i flere banker.</strong> Det er gratis, det påvirker ikke
+        kredittscoren din negativt, og bankene vurderer ulikt.</li>
+      </ul>
+        
+      <h2 id="sporsmal">Ofte stilte spørsmål</h2>
+      <div class="faq">
+        <details>
+          <summary>Hvor mye kan jeg låne med 600 000 i inntekt?</summary>
+          <div class="ans"><p>Utgangspunktet er fem ganger inntekten, altså 3 000 000 kroner i samlet gjeld. Har du studielån eller annen gjeld, trekkes det fra. I tillegg må du ha minst 10 % egenkapital av kjøpesummen.</p></div>
+        </details>
+        <details>
+          <summary>Hvor mye egenkapital trenger jeg?</summary>
+          <div class="ans"><p>Minst 10 % av kjøpesummen. På en bolig til 4 millioner er det 400 000 kroner. Omkostninger som dokumentavgift kommer i tillegg og må også dekkes.</p></div>
+        </details>
+        <details>
+          <summary>Teller studielån mot lånerammen?</summary>
+          <div class="ans"><p>Ja. Alle typer gjeld teller med i gjeldsgraden, inkludert studielån, billån, forbrukslån og ubrukte kredittkortrammer.</p></div>
+        </details>
+        <details>
+          <summary>Kan jeg låne mer enn fem ganger inntekten?</summary>
+          <div class="ans"><p>Unntaksvis. Bankene har en fleksibilitetskvote som lar dem avvike fra kravene for en begrenset andel av utlånene. Det krever normalt at du er sterk på de andre kriteriene.</p></div>
+        </details>
+        <details>
+          <summary>Hva er realkausjon?</summary>
+          <div class="ans"><p>At noen — typisk foreldre — stiller sikkerhet i sin egen bolig for lånet ditt. Det dekker egenkapitalkravet uten at pengene må flyttes, men kausjonisten hefter for beløpet.</p></div>
+        </details>
+      </div>
+        
+      <div class="offer">
+        <p class="eyebrow">Annonse</p>
+        <h3>Få finansieringsbevis fra flere banker</h3>
+        <p>Bankene vurderer betjeningsevne ulikt, og fleksibilitetskvoten gjør at svaret kan
+        variere mellom dem. Det koster ingenting å spørre flere.</p>
+        <a class="btn" href="#" rel="sponsored nofollow" data-offer="finansieringsbevis">Sammenlign banker</a>
+      </div>
+        
+      <h2>Andre kalkulatorer</h2>
+      <div class="tools-grid">
+        <a class="tool-card" href="../boliglan/">
+          <span class="t">Boliglån</span>
+          <span class="d">Terminbeløp, totale renter og verdien av rentefradraget.</span>
+        </a>
+        <a class="tool-card" href="../">
+          <span class="t">Lønn etter skatt</span>
+          <span class="d">Se hva som står igjen av bruttolønnen når skatten er trukket.</span>
+        </a>
+        <a class="tool-card" href="../feriepenger/">
+          <span class="t">Feriepenger</span>
+          <span class="d">Regn ut feriepengene av fjorårets lønn — og hva du faktisk sitter igjen med.</span>
+        </a>
+      </div>
+        <p class="updated">Oppdatert 2026-08-26 med satser for inntektsåret 2026.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-links">
+        <a href="../">Lønn etter skatt</a>
+        <a href="../feriepenger/">Feriepenger</a>
+        <a href="../timelonn/">Timelønn</a>
+        <a href="../boliglan/">Boliglån</a>
+        <a href="../laneevne/">Hvor mye kan du låne</a>
+        <a href="../mva/">MVA</a>
+        <a href="../personvern/">Personvern</a>
+      </div>
+      <p><strong>Utbetalt</strong> er en gratis samling norske økonomikalkulatorer.
+      Satsene følger Skatteetaten og Finansdepartementet for inntektsåret 2026.</p>
+      <p>Beregningene er forenklede og gir et estimat. De tar ikke hensyn til alle fradrag,
+      særregler eller din individuelle situasjon, og er ikke økonomisk rådgivning.
+      Sjekk alltid mot Skatteetaten eller banken din før du tar en beslutning.</p>
+    </div>
+  </footer>
+</body>
+</html>
